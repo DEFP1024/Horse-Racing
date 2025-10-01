@@ -8,5 +8,6 @@ namespace Horse_Racing
 {
     internal class Player
     {
+        int _money;              //플레이어의 돈
     }
 }

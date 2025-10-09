@@ -6,9 +6,10 @@ using System.Threading.Tasks;
 
 namespace Horse_Racing
 {
-    internal class RaceCourse
+    static class RaceCourse <T> where T : Horse
     {
-        int _raceSize;           // 경기자 크기
-        Queue<string> horselist; // 경기에 참여할 말들의 리스트
+        static public int _raceSize;           // 경기자 크기
+        static public Queue<T> horseList; // 경기에 참여할 말들의 리스트
+        static public Queue<T> goalHorse;
     }
 }

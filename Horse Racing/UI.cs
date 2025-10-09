@@ -268,12 +268,8 @@ namespace Horse_Racing
                         Player.selectHorse = RaceCourse<Horse>.horseList.Dequeue();
                         RaceCourse<Horse>.horseList.Enqueue(Player.selectHorse);
                     }
-
-                    Console.WriteLine(Player.selectHorse._name);
-
                     break;
                 }
-
             }
 
         }

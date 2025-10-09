@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Runtime.Remoting.Services;
 using System.Security;
@@ -9,11 +10,8 @@ using System.Threading.Tasks;
 
 namespace Horse_Racing
 {
-
-    
     static class UI
     {
-
         static string title = @"
 ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │ █████   █████                                        ███████████                       ███                     │
@@ -58,71 +56,7 @@ namespace Horse_Racing
 └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘";
 
         static int _count = 1;
-        static bool inputEnter = false;
-
-        static public int InputKey(int maxCount, int x,int y ,out int b)
-        {
-            inputEnter = false;
-
-            b = y;
-
-            ConsoleKeyInfo _inputKey = Console.ReadKey(true);
-             
-            switch (_inputKey.Key)
-            {
-                case ConsoleKey.UpArrow:
-                    _count--;
-                    if (1 > _count)
-                    {
-                        _count = maxCount;
-                        Console.SetCursorPosition(x, y);
-                        Console.WriteLine(" ");
-
-                        b += 2 * maxCount - 2;
-                    }
-
-                    else
-                    {
-                        Console.SetCursorPosition(x, y);
-                        Console.WriteLine(" ");
-                        b = y - 2;
-                    }
-
-                    Console.SetCursorPosition(x, b);
-                    Console.WriteLine("▶");
-
-                    return _count;
-
-                case ConsoleKey.DownArrow:
-                    _count++;
-
-                    if (maxCount < _count)
-                    { 
-                        _count = 1;
-                        Console.SetCursorPosition(x, y);
-                        Console.WriteLine(" ");
-
-                        b -= 2 * maxCount - 2;
-                    }
-
-                    else
-                    {
-                        Console.SetCursorPosition(x, y);
-                        Console.WriteLine(" ");
-                        b = y + 2;
-                    }
-
-                    Console.SetCursorPosition(x, b);
-                    Console.WriteLine("▶");
-
-                    return _count;
-
-                case ConsoleKey.Enter:
-                    inputEnter = true;
-                    return _count;
-            }
-            return 0;
-        }
+        static bool inputEnter;
 
         static public void PlayerStats()
         {
@@ -151,7 +85,7 @@ namespace Horse_Racing
 
             while (true)
             {
-                int a = InputKey(2, x,y,out b);
+                int a = Player.InputKey(2, x,y,out b,out inputEnter);
 
                 y = b;
 
@@ -160,12 +94,14 @@ namespace Horse_Racing
                     switch (a)
                     {
                         case 1:
+                            Player._count = 1;
                             SelectCourse();
                             break;
                         case 2:
                             break;
                     }
 
+                    
                     break;
                 }
             }
@@ -186,18 +122,18 @@ namespace Horse_Racing
             Console.SetCursorPosition(50, 18);
             Console.WriteLine("코스 길이");
             Console.SetCursorPosition(50, 20);
-            Console.WriteLine("100");
+            Console.WriteLine("100m");
             Console.SetCursorPosition(50, 22);
-            Console.WriteLine("150");
+            Console.WriteLine("150m");
             Console.SetCursorPosition(50, 24);
-            Console.WriteLine("200");
+            Console.WriteLine("200m");
 
             Console.SetCursorPosition(x, y);
             Console.WriteLine("▶");
 
             while (true)
             {
-                int a = InputKey(3, x ,y,out b);
+                int a = Player.InputKey(3, x ,y,out b, out inputEnter);
 
                 y = b;
 
@@ -216,6 +152,7 @@ namespace Horse_Racing
                             break;
                     }
 
+                    Player._count = 1;
                     SelectHorse();
                     break;
                 }
@@ -237,6 +174,7 @@ namespace Horse_Racing
             foreach (var list in RaceCourse<Horse>.horseList)
             {
                 list.RandomCondition();
+                list.RandomOdds();
                 Console.SetCursorPosition(x, y);
                 Console.WriteLine($"이름 : {list._name}");
                 Console.SetCursorPosition(50, y);
@@ -257,22 +195,56 @@ namespace Horse_Racing
 
             while (true)
             {
-                int a = InputKey(8, x - 2, y,out b);
+                int a = Player.InputKey(8, x - 2, y,out b, out inputEnter);
                 y = b;
 
                 if (inputEnter == true)
                 {
-                    
                     for(int i = 0;i < a; i++)
                     {
                         Player.selectHorse = RaceCourse<Horse>.horseList.Dequeue();
                         RaceCourse<Horse>.horseList.Enqueue(Player.selectHorse);
                     }
+                    BattingMoney();
                     break;
                 }
             }
-
         }
+
+        static public void BattingMoney()
+        {
+            Console.Clear();
+
+            Console.WriteLine(gamescreen);
+            PlayerStats();
+
+            Console.SetCursorPosition(25,10);
+            Console.WriteLine($"선택한 말 : {Player.selectHorse._name} ");
+            Console.SetCursorPosition(25,11);
+            Console.WriteLine($"컨디션 : {Player.selectHorse._condition}");
+            Console.SetCursorPosition(25,12);
+            Console.WriteLine($"배당률 : {Player.selectHorse._odds}");
+
+            while (true)
+            {
+                bool overMoney = false;
+
+                Console.SetCursorPosition(25, 14);
+                Console.Write("금액 : ");
+                overMoney = int.TryParse(Console.ReadLine(), out int a);
+
+                if (a <= Player._money && a > 0)
+                {
+                    Player.selectHorse._battingmoney = a;
+                    Player._money -= a;
+                    break;  
+                }
+                BattingMoney();
+            }
+        }
+
+
+
     }
 }
  

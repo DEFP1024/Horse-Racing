@@ -155,23 +155,18 @@ namespace Horse_Racing
 
                 y = b;
 
-                if (a == 1)
+                if (inputEnter == true)
                 {
-
-                    if (inputEnter == true)
+                    switch (a)
                     {
-                        SelectCourse();
-                        break;
+                        case 1:
+                            SelectCourse();
+                            break;
+                        case 2:
+                            break;
                     }
-                }
 
-
-                else if(a == 2)
-                {
-                    if (inputEnter == true)
-                    {
-                        break;
-                    }
+                    break;
                 }
             }
         }
@@ -206,32 +201,21 @@ namespace Horse_Racing
 
                 y = b;
 
-                if (a == 1)
-                {
-                    if (inputEnter == true)
-                    {
-                        RaceCourse<Horse>._raceSize = 100;
-                    }
-                }
-
-                else if(a == 2)
-                {
-                    if (inputEnter == true)
-                    {
-                        RaceCourse<Horse>._raceSize = 150;
-                    }
-                }
-
-                else if(a == 3)
-                {
-                    if (inputEnter == true)
-                    {
-                        RaceCourse<Horse>._raceSize = 200;
-                    }
-                }
-
                 if (inputEnter == true)
                 {
+                    switch(a)
+                    {
+                        case 1:
+                            RaceCourse<Horse>._raceSize = 100;
+                            break;
+                        case 2:
+                            RaceCourse<Horse>._raceSize = 150;
+                            break;
+                        case 3:
+                            RaceCourse<Horse>._raceSize = 200;
+                            break;
+                    }
+
                     SelectHorse();
                     break;
                 }

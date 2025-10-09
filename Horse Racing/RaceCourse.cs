@@ -13,10 +13,10 @@ namespace Horse_Racing
         static public int _raceSize;           // 경기자 크기
         static public Queue<T> horseList; // 경기에 참여할 말들의 리스트
         static public Queue<T> goalHorse;
-        static public int goalCount = 0;
-        static public bool first = false;
-        static public bool secnd = false;
-        static public bool third = false;
+        static public int goalCount;
+        static public bool first;
+        static public bool secnd;
+        static public bool third;
 
         static public void RunHorse()
         {
@@ -26,7 +26,12 @@ namespace Horse_Racing
 
             goalHorse = new Queue<T>();
 
+            goalCount = 0;
 
+            foreach (var e in horseList)
+            {
+                e.goalIn = false;
+            }
 
             while (true)
             {
@@ -43,6 +48,7 @@ namespace Horse_Racing
                 }
 
                 Thread.Sleep(500);
+
                 foreach (var runhorse in horseList)
                 {
                     Random randomDistance = new Random();
@@ -50,7 +56,7 @@ namespace Horse_Racing
                     Console.SetCursorPosition(x + (int)runhorse._runDistance, y);
                     Console.WriteLine(" ");
 
-                    if (runhorse._runDistance > 0)
+                    if (runhorse._runDistance > 0 && runhorse.goalIn == false)
                     {
                         runhorse._runDistance += (runhorse._speed + runhorse.conditionSpeed) * (randomDistance.NextDouble() * (1 - 0.5) + 0.5);
                         Console.SetCursorPosition(x + (int)runhorse._runDistance, y);
@@ -77,7 +83,8 @@ namespace Horse_Racing
 
                         goalHorse.Enqueue(runhorse);
                         goalCount++;
-                        runhorse._runDistance = 0;
+                        runhorse.goalIn = true;
+                        runhorse._runDistance = 1;
 
                         switch (goalCount)
                         {

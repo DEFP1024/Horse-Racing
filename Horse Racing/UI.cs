@@ -10,6 +10,12 @@ using System.Threading.Tasks;
 
 namespace Horse_Racing
 {
+    enum StartOption
+    {
+        start = 1,
+        end = 2
+    }
+
     static class UI
     {
         static string title = @"
@@ -58,6 +64,7 @@ namespace Horse_Racing
         static int _count = 1;
         static bool inputEnter;
 
+        // 플레이어가 가지고 있는 소지금액과 선택한 코스 표시
         static public void PlayerStats()
         {
             Console.SetCursorPosition(1, 2);
@@ -87,7 +94,7 @@ namespace Horse_Racing
 
             while (true)
             {
-                int a = Player.InputKey(2, x,y,out b,out inputEnter);
+                StartOption a = (StartOption)Player.InputKey(2, x,y,out b,out inputEnter);
 
                 y = b;
 
@@ -95,23 +102,21 @@ namespace Horse_Racing
                 {
                     switch (a)
                     {
-                        case 1:
+                        case StartOption.start:
                             Player._money = 5000;
                             Player._count = 1;
                             SelectCourse();
                             break;
-                        case 2:
+                        case StartOption.end:
                             break;
                     }
-
-                    
                     break;
                 }
             }
         }
         #endregion
 
-        #region 길이를 선택하는 화면과 기능
+        #region 코스의 길이를 선택하는 화면과 기능
         static private void SelectCourse()
         {
             int x = 48;
@@ -163,6 +168,7 @@ namespace Horse_Racing
         }
         #endregion
 
+        // 말을 선택하는 화면
         static private void SelectHorse()
         {
             int x = 5;
@@ -176,6 +182,7 @@ namespace Horse_Racing
             Console.WriteLine(gamescreen);
             PlayerStats();
 
+            // 플레이어의 돈이 0원 이하면 패배 타이틀로 돌아감
             if (Player._money <= 0)
             {
                 ACSII.ACSIILose();
@@ -183,6 +190,7 @@ namespace Horse_Racing
                 Title();
             }
             
+            //레이스에 참여하는 말들
             foreach (var list in RaceCourse<Horse>.horseList)
             {
                 list.RandomCondition();
@@ -223,6 +231,7 @@ namespace Horse_Racing
             }
         }
 
+        // 선택한 말에 배팅할 금액
         static public void BattingMoney()
         {
             Console.Clear();
@@ -256,6 +265,7 @@ namespace Horse_Racing
             }
         }
 
+        //레이스 시작창
         static public void RaceStart()
         {
             Console.Clear();
@@ -269,9 +279,14 @@ namespace Horse_Racing
             RaceCourse<Horse>.RunHorse();
         }
 
+        //결과 창
         static public void ResultWindow()
         {
-            if (RaceCourse<Horse>.first == true || RaceCourse<Horse>.secnd == true || RaceCourse<Horse>.third == true)
+            int x = 35;
+            int y = 6;
+            int ranking = 1;
+
+            if (RaceCourse<Horse>.firstGoal == true || RaceCourse<Horse>.secndGoal == true || RaceCourse<Horse>.thirdGoal == true)
             {
                 ACSII.ACSIIWin();
             }
@@ -283,23 +298,48 @@ namespace Horse_Racing
 
             Thread.Sleep(5000);
 
-            if (RaceCourse<Horse>.first == true)
+            Console.Clear() ;
+
+            // 등수에 따라 금액 지급
+            if (RaceCourse<Horse>.firstGoal == true)
             {
                 Player._money += (int)(Player.selectHorse._battingmoney * Player.selectHorse._odds) * 1;
             }
 
-            else if (RaceCourse<Horse>.secnd == true)
+            else if (RaceCourse<Horse>.secndGoal == true)
             {
                 Player._money += (int)((Player.selectHorse._battingmoney * Player.selectHorse._odds) * 0.75);
             }
 
-            else if (RaceCourse<Horse>.third == true)
+            else if (RaceCourse<Horse>.thirdGoal == true)
             {
                 Player._money += (int)((Player.selectHorse._battingmoney * Player.selectHorse._odds) * 0.50);
             }
 
-            Thread.Sleep(1000);
+            Console.WriteLine(gamescreen);
+            PlayerStats();
 
+            //골인 순서 표시
+            foreach (var a in RaceCourse<Horse>.goalList)
+            {
+                Console.SetCursorPosition(x, y);
+                Console.Write($"{ranking}등 말 {a._name}");
+                if (Player.selectHorse._name == a._name)
+                {
+                    Console.ForegroundColor = ConsoleColor.Green;
+                    Console.WriteLine(" ◀ You ");
+                    Console.ResetColor();
+                }
+                y += 2;
+                ranking++;
+            }
+
+            Console.SetCursorPosition(x, 24);
+            Console.WriteLine("아무키나 눌러 다음으로 넘어가세요");
+           
+            Console.ReadKey(true);
+           
+            // 다시 말 선택 창
             SelectHorse();
         }
     }

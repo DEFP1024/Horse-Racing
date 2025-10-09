@@ -25,8 +25,6 @@ namespace Horse_Racing
             horses.Add(new Horse("빈체로카발로 (VINCERO CAVALLO)", 1.25));
             horses.Add(new Horse("터프윈 (TOUGH WIN)", 1.75));
             horses.Add(new Horse("라온포레스트 (RAON FOREST)"));
-            horses.Add(new Horse("테스트 (RAON FOREST)"));
-            horses.Add(new Horse("테스트테스트 (RAON FOREST)"));
 
             RaceCourse<Horse>.horseList = new Queue<Horse>();
 

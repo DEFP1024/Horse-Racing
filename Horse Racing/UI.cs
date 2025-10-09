@@ -247,6 +247,7 @@ namespace Horse_Racing
                 Thread.Sleep(100);
 
                 y+=2;
+                
             }
 
             y = 5;
@@ -259,10 +260,23 @@ namespace Horse_Racing
                 int a = InputKey(8, x - 2, y,out b);
                 y = b;
 
+                if (inputEnter == true)
+                {
+                    
+                    for(int i = 0;i < a; i++)
+                    {
+                        Player.selectHorse = RaceCourse<Horse>.horseList.Dequeue();
+                        RaceCourse<Horse>.horseList.Enqueue(Player.selectHorse);
+                    }
 
+                    Console.WriteLine(Player.selectHorse._name);
+
+                    break;
+                }
 
             }
 
         }
     }
 }
+ 

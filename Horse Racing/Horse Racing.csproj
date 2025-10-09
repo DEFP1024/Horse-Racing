@@ -43,6 +43,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ACSII.cs" />
     <Compile Include="EntryList.cs" />
     <Compile Include="Horse.cs" />
     <Compile Include="Player.cs" />

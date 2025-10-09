@@ -26,6 +26,8 @@ namespace Horse_Racing
         public double _odds;                // 말의 배당률
         static public int _horseCount = 0;
         public int _battingmoney;
+        public double _runDistance = 1;
+        public double conditionSpeed;
 
         // 말 생성시 값을 지정안하면 기본 스피드 1
         public Horse(string name,double speed = 1.00f, double odds = 2.0)
@@ -45,27 +47,32 @@ namespace Horse_Racing
             if (a < 13)
             {
                 _condition = Condition.AWFUL;
+                conditionSpeed = 0.5;
             }
 
 
             else if(a > 12 && a < 38)
             {
                 _condition = Condition.BAD;
+                conditionSpeed = 0.75;
             }
 
             else if (a > 37 && a < 63)
             {
                 _condition = Condition.NORMAL;
+                conditionSpeed = 1;
             }
 
             else if (a > 62 && a < 88)
             {
                 _condition = Condition.GOOD;
+                conditionSpeed = 1.25;
             }
 
             else if (a > 87 && a <= 100)
             {
                 _condition= Condition.GREAT;
+                conditionSpeed = 1.5;
             }
 
         }
@@ -79,6 +86,5 @@ namespace Horse_Racing
             _odds = Math.Round(a, 2);
             Thread.Sleep(100);
         }
-
     }
 }

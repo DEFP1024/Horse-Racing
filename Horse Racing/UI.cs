@@ -27,7 +27,7 @@ namespace Horse_Racing
 │                                                                                                        ▒▒▒▒▒▒  │
 └────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘";
 
-        static string gamescreen = $@"
+        static string gamescreen = @"
 ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │                                                                                                                    │
 │────────────────────────────────────────────────────────────────────────────────────────────────────────────────────│
@@ -94,6 +94,7 @@ namespace Horse_Racing
                     switch (a)
                     {
                         case 1:
+                            Player._money = 5000;
                             Player._count = 1;
                             SelectCourse();
                             break;
@@ -237,12 +238,25 @@ namespace Horse_Racing
                 {
                     Player.selectHorse._battingmoney = a;
                     Player._money -= a;
+                    RaceStart();
                     break;  
                 }
                 BattingMoney();
             }
         }
 
+        static public void RaceStart()
+        {
+            Console.Clear();
+
+            Console.WriteLine(gamescreen);
+            PlayerStats();
+
+            Console.SetCursorPosition(1, 4);
+            Console.WriteLine($"배팅 금액 : {Player.selectHorse._battingmoney}");
+
+            RaceCourse<Horse>.RunHorse();
+        }
 
 
     }

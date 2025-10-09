@@ -11,7 +11,7 @@ namespace Horse_Racing
     static class RaceCourse <T> where T : Horse
     {
         static public int _raceSize;           // 경기자 크기
-        static public Queue<T> horseList; // 경기에 참여할 말들의 리스트
+        static public Queue<T> horseList = new Queue<T>(); // 경기에 참여할 말들의 리스트
         static public Queue<T> goalList; // 골인한 말 리스트
         static public int goalCount;
         static public bool firstGoal;
@@ -70,7 +70,7 @@ namespace Horse_Racing
                         if (Player.selectHorse._name == runhorse._name)
                         {
                             Console.SetCursorPosition(x + (int)runhorse._runDistance - 2, y + 1);
-                            Console.WriteLine("　　 ");
+                            Console.WriteLine("　　");
                             Console.SetCursorPosition(x + (int)runhorse._runDistance + 1 , y+1);
                             Console.ForegroundColor = ConsoleColor.Green;
                             Console.WriteLine("▲You");

@@ -64,6 +64,8 @@ namespace Horse_Racing
         static int _count = 1;
         static bool inputEnter;
 
+        static public List<Horse> horseslist = new List<Horse>();
+
         // 플레이어가 가지고 있는 소지금액과 선택한 코스 표시
         static public void PlayerStats()
         {
@@ -177,6 +179,8 @@ namespace Horse_Racing
 
             Player._count = 1;
 
+            
+
             Console.Clear();
 
             Console.WriteLine(gamescreen);
@@ -189,7 +193,11 @@ namespace Horse_Racing
                 Thread.Sleep(3000);
                 Title();
             }
-            
+
+            RaceCourse<Horse>.horseList.Clear();
+
+            EntryList<Horse>.Entry(horseslist);
+
             //레이스에 참여하는 말들
             foreach (var list in RaceCourse<Horse>.horseList)
             {
@@ -338,7 +346,7 @@ namespace Horse_Racing
             Console.WriteLine("아무키나 눌러 다음으로 넘어가세요");
            
             Console.ReadKey(true);
-           
+            
             // 다시 말 선택 창
             SelectHorse();
         }

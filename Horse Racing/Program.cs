@@ -26,9 +26,7 @@ namespace Horse_Racing
             horses.Add(new Horse("터프윈 (TOUGH WIN)", 1.75));
             horses.Add(new Horse("라온포레스트 (RAON FOREST)"));
 
-            RaceCourse<Horse>.horseList = new Queue<Horse>();
-
-            EntryList<Horse>.Entry(horses);
+            UI.horseslist = horses;
 
             Console.SetBufferSize(500, 500);
             Console.SetWindowSize(500, 500);

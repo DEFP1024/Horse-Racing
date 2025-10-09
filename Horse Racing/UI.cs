@@ -73,6 +73,8 @@ namespace Horse_Racing
             int y = 18;
             int b;
 
+            Console.Clear();
+
             Console.WriteLine(title);
 
             Console.SetCursorPosition(50, 18);
@@ -167,10 +169,19 @@ namespace Horse_Racing
             int y = 5;
             int b;
 
+            Player._count = 1;
+
             Console.Clear();
 
             Console.WriteLine(gamescreen);
             PlayerStats();
+
+            if (Player._money <= 0)
+            {
+                ACSII.ACSIILose();
+                Thread.Sleep(3000);
+                Title();
+            }
             
             foreach (var list in RaceCourse<Horse>.horseList)
             {
@@ -258,7 +269,39 @@ namespace Horse_Racing
             RaceCourse<Horse>.RunHorse();
         }
 
+        static public void ResultWindow()
+        {
+            if (RaceCourse<Horse>.first == true || RaceCourse<Horse>.secnd == true || RaceCourse<Horse>.third == true)
+            {
+                ACSII.ACSIIWin();
+            }
 
+            else
+            {
+                ACSII.ACSIILose();
+            }
+
+            Thread.Sleep(5000);
+
+            if (RaceCourse<Horse>.first == true)
+            {
+                Player._money += (int)(Player.selectHorse._battingmoney * Player.selectHorse._odds) * 1;
+            }
+
+            else if (RaceCourse<Horse>.secnd == true)
+            {
+                Player._money += (int)((Player.selectHorse._battingmoney * Player.selectHorse._odds) * 0.75);
+            }
+
+            else if (RaceCourse<Horse>.third == true)
+            {
+                Player._money += (int)((Player.selectHorse._battingmoney * Player.selectHorse._odds) * 0.50);
+            }
+
+            Thread.Sleep(1000);
+
+            SelectHorse();
+        }
     }
 }
  

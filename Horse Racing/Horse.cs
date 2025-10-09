@@ -28,6 +28,7 @@ namespace Horse_Racing
         public int _battingmoney;
         public double _runDistance = 1;
         public double conditionSpeed;
+        public bool goalIn;
 
         // 말 생성시 값을 지정안하면 기본 스피드 1
         public Horse(string name,double speed = 1.00f, double odds = 2.0)

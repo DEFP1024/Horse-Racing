@@ -6,8 +6,75 @@ using System.Threading.Tasks;
 
 namespace Horse_Racing
 {
-    internal class Player
+    static class Player
     {
-        int _money;              //플레이어의 돈
+        static public int _money = 5000;              //플레이어의 돈
+        static public Horse selectHorse;
+        static public int _count = 1;
+        static bool inputEnter = false;
+
+        static public int InputKey(int maxCount, int x, int y, out int b, out bool inputEnter)
+        {
+            inputEnter = false;
+
+            b = y;
+
+            ConsoleKeyInfo _inputKey = Console.ReadKey(true);
+
+            switch (_inputKey.Key)
+            {
+                case ConsoleKey.UpArrow:
+                    _count--;
+                    if (1 > _count)
+                    {
+                        _count = maxCount;
+                        Console.SetCursorPosition(x, y);
+                        Console.WriteLine(" ");
+
+                        b += 2 * maxCount - 2;
+                    }
+
+                    else
+                    {
+                        Console.SetCursorPosition(x, y);
+                        Console.WriteLine(" ");
+                        b = y - 2;
+                    }
+
+                    Console.SetCursorPosition(x, b);
+                    Console.WriteLine("▶");
+
+                    return _count;
+
+                case ConsoleKey.DownArrow:
+                    _count++;
+
+                    if (maxCount < _count)
+                    {
+                        _count = 1;
+                        Console.SetCursorPosition(x, y);
+                        Console.WriteLine(" ");
+
+                        b -= 2 * maxCount - 2;
+                    }
+
+                    else
+                    {
+                        Console.SetCursorPosition(x, y);
+                        Console.WriteLine(" ");
+                        b = y + 2;
+                    }
+
+                    Console.SetCursorPosition(x, b);
+                    Console.WriteLine("▶");
+
+                    return _count;
+
+                case ConsoleKey.Enter:
+                    inputEnter = true;
+                    return _count;
+            }
+            return 0;
+        }
     }
 }

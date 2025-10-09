@@ -24,21 +24,20 @@ namespace Horse_Racing
         public Condition _condition;        // 말의 컨디션 컨디션에 따라 속도가 느려짐 
         Random rnd;                         // 말의 스피드와 컨디션을 랜덤으로 정하는 거
         public double _odds;                // 말의 배당률
-        static public int _horseCount = 0;
-        public int _battingmoney;
-        public double _runDistance = 1;
-        public double conditionSpeed;
-        public bool goalIn;
+        public int _battingmoney;           // 배팅된 금액
+        public double _runDistance = 1;     // 달린 거리
+        public double conditionSpeed;       // 컨디션에 따른 스피드
+        public bool goalIn;                 
 
         // 말 생성시 값을 지정안하면 기본 스피드 1
         public Horse(string name,double speed = 1.00f, double odds = 2.0)
         {
             _name = name;
             _speed = speed;
-            _horseCount++;
             _odds = odds;
         }
 
+        //랜덤 컨디션 부여
         public void RandomCondition()
         {
             rnd = new Random();
@@ -77,7 +76,7 @@ namespace Horse_Racing
             }
 
         }
-
+        //랜덤 배당률 부여
         public void RandomOdds()
         {
             rnd = new Random();

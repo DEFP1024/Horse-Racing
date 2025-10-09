@@ -9,10 +9,11 @@ namespace Horse_Racing
     static class Player
     {
         static public int _money = 5000;              //플레이어의 돈
-        static public Horse selectHorse;
+        static public Horse selectHorse;              //선택한 말
         static public int _count = 1;
         static bool inputEnter = false;
 
+        //플레이어에게 위 아래 입력키를 받음
         static public int InputKey(int maxCount, int x, int y, out int b, out bool inputEnter)
         {
             inputEnter = false;

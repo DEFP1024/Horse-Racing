@@ -70,7 +70,7 @@ namespace Horse_Racing
                         if (Player.selectHorse._name == runhorse._name)
                         {
                             Console.SetCursorPosition(x + (int)runhorse._runDistance - 2, y + 1);
-                            Console.WriteLine("　　");
+                            Console.WriteLine("　　　");
                             Console.SetCursorPosition(x + (int)runhorse._runDistance + 1 , y+1);
                             Console.ForegroundColor = ConsoleColor.Green;
                             Console.WriteLine("▲You");

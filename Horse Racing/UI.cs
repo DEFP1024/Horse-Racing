@@ -110,6 +110,8 @@ namespace Horse_Racing
                             SelectCourse();
                             break;
                         case StartOption.end:
+                            // 시스템 종료
+                            Environment.Exit(0);
                             break;
                     }
                     break;
@@ -187,11 +189,13 @@ namespace Horse_Racing
             PlayerStats();
 
             // 플레이어의 돈이 0원 이하면 패배 타이틀로 돌아감
+            
             if (Player._money <= 0)
             {
                 ACSII.ACSIILose();
                 Thread.Sleep(3000);
                 Title();
+                
             }
 
             RaceCourse<Horse>.horseList.Clear();
